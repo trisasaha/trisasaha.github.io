@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 12 - Animations</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f8f4ef; }
+    #container { width: 400px; height: 400px; position: relative; background: #ffe9a8; margin: 20px auto; border: 2px solid #333; }
+    #animate { width: 50px; height: 50px; position: absolute; background: crimson; border-radius: 50%; }
+    .controls { margin: 10px; }
+    button { padding: 8px 14px; margin: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Bouncing Ball</h1>
+
+  <div class="controls">
+    <button id="startBtn">Start</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div class="controls">
+    <label for="speed">Speed: </label>
+    <input type="range" id="speed" min="1" max="10" value="3">
+  </div>
+
+  <div id="container">
+    <div id="animate"></div>
+  </div>
+
+  <script>
+    const ball = document.getElementById("animate");
+    const container = document.getElementById("container");
+    const speedSlider = document.getElementById("speed");
+
+    const colors = ["crimson", "royalblue", "seagreen", "darkorange", "purple"];
+    let colorIndex = 0;
+
+    let x = 0;
+    let y = 0;
+    let dx = 1;
+    let dy = 1;
+    let running = false;
+    let frameId = null;
+
+    function draw() {
+      ball.style.left = x + "px";
+      ball.style.top = y + "px";
+    }
+
+    // Replaces setInterval: runs once per screen frame
+    function animate() {
+      if (!running) return;
+
+      const speed = Number(speedSlider.value);
+      const maxX = container.clientWidth - ball.offsetWidth;
+      const maxY = container.clientHeight - ball.offsetHeight;
+
+      x += dx * speed;
+      y += dy * speed;
+
+      // Boundary behavior: bounce and change color
+      if (x <= 0 || x >= maxX) {
+        dx = -dx;
+        x = Math.max(0, Math.min(x, maxX));
+        changeColor();
+      }
+      if (y <= 0 || y >= maxY) {
+        dy = -dy;
+        y = Math.max(0, Math.min(y, maxY));
+        changeColor();
+      }
+
+      draw();
+      frameId = requestAnimationFrame(animate);
+    }
+
+    function changeColor() {
+      colorIndex = (colorIndex + 1) % colors.length;
+      ball.style.background = colors[colorIndex];
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      frameId = requestAnimationFrame(animate);
+    }
+
+    function pause() {
+      running = false;
+      cancelAnimationFrame(frameId);
+    }
+
+    function reset() {
+      pause();
+      x = 0; y = 0; dx = 1; dy = 1;
+      colorIndex = 0;
+      ball.style.background = colors[0];
+      draw();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", start);
+    document.getElementById("pauseBtn").addEventListener("click", pause);
+    document.getElementById("resetBtn").addEventListener("click", reset);
+
+    reset();
+  </script>
+</body>
+</html>
