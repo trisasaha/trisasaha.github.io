@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy Habits Tracker - Home</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <h1>Healthy Habits Tracker</h1>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="progress.html">Progress</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <h2>Today's habits</h2>
+      <p>Log what you did today and see it all in one place.</p>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="addHeading">
+          <h3 id="addHeading">Add an entry</h3>
+          <form id="entryForm">
+            <label for="habit">Habit</label>
+            <select id="habit">
+              <option value="Water">Water (cups)</option>
+              <option value="Sleep">Sleep (hrs)</option>
+              <option value="Exercise">Exercise (min)</option>
+            </select>
+            <label for="amount">Amount</label>
+            <input id="amount" type="number" step="0.5" min="0" />
+            <label for="date">Date</label>
+            <input id="date" type="date" />
+            <button type="submit">Add entry</button>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="listHeading">
+          <h3 id="listHeading">Your entries</h3>
+          <div
+            id="filters"
+            class="filters"
+            role="group"
+            aria-label="Filter entries by habit"
+          >
+            <button
+              type="button"
+              data-filter="All"
+              class="active"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button type="button" data-filter="Water" aria-pressed="false">
+              Water
+            </button>
+            <button type="button" data-filter="Sleep" aria-pressed="false">
+              Sleep
+            </button>
+            <button type="button" data-filter="Exercise" aria-pressed="false">
+              Exercise
+            </button>
+          </div>
+          <ul id="entryList"></ul>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>
