@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy Habits Tracker - Progress</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <h1>Healthy Habits Tracker</h1>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="progress.html" aria-current="page">Progress</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <h2>Your progress</h2>
+      <p>See how your habits add up over the week.</p>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <div class="stats">
+        <div class="stat"><strong id="daysLogged">0</strong>Days logged</div>
+        <div class="stat">
+          <strong id="avgSleep">0 hrs</strong>Average sleep
+        </div>
+        <div class="stat">
+          <strong id="avgWater">0 cups</strong>Average water
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="chartHeading">
+        <h3 id="chartHeading">Last 7 days</h3>
+        <div
+          id="chartButtons"
+          class="filters"
+          role="group"
+          aria-label="Choose a habit to chart"
+        >
+          <button
+            type="button"
+            data-habit="Water"
+            class="active"
+            aria-pressed="true"
+          >
+            Water
+          </button>
+          <button type="button" data-habit="Sleep" aria-pressed="false">
+            Sleep
+          </button>
+          <button type="button" data-habit="Exercise" aria-pressed="false">
+            Exercise
+          </button>
+        </div>
+        <canvas
+          id="habitChart"
+          role="img"
+          aria-label="Bar chart of habits per day"
+        ></canvas>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/progress.js"></script>
+  </body>
+</html>
