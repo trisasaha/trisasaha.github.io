@@ -3,6 +3,8 @@
 A small web app for logging daily water, sleep, and exercise and seeing a weekly chart.
 Built for INST 630 (Programming Human-Centered Interfaces), Fall 2026.
 
+Live site: https://trisasaha.github.io/final/
+
 ## How to run
 1. Open the folder in VS Code.
 2. Right-click `index.html` and choose **Open with Live Server** (the app uses `fetch` and JavaScript modules, so it needs a server).
