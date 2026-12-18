@@ -1,0 +1,19 @@
+[
+  {"habit":"Water","amount":5,"unit":"cups","date":"2026-12-10"},
+  {"habit":"Sleep","amount":7,"unit":"hrs","date":"2026-12-10"},
+  {"habit":"Water","amount":8,"unit":"cups","date":"2026-12-11"},
+  {"habit":"Sleep","amount":6.5,"unit":"hrs","date":"2026-12-11"},
+  {"habit":"Exercise","amount":30,"unit":"min","date":"2026-12-11"},
+  {"habit":"Water","amount":4,"unit":"cups","date":"2026-12-12"},
+  {"habit":"Sleep","amount":8,"unit":"hrs","date":"2026-12-12"},
+  {"habit":"Water","amount":7,"unit":"cups","date":"2026-12-13"},
+  {"habit":"Sleep","amount":7.5,"unit":"hrs","date":"2026-12-13"},
+  {"habit":"Exercise","amount":45,"unit":"min","date":"2026-12-13"},
+  {"habit":"Water","amount":6,"unit":"cups","date":"2026-12-14"},
+  {"habit":"Sleep","amount":6,"unit":"hrs","date":"2026-12-14"},
+  {"habit":"Water","amount":9,"unit":"cups","date":"2026-12-15"},
+  {"habit":"Sleep","amount":7,"unit":"hrs","date":"2026-12-15"},
+  {"habit":"Exercise","amount":20,"unit":"min","date":"2026-12-15"},
+  {"habit":"Water","amount":6,"unit":"cups","date":"2026-12-16"},
+  {"habit":"Sleep","amount":7.5,"unit":"hrs","date":"2026-12-16"}
+]
